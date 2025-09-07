@@ -1,0 +1,43 @@
+services:
+  timescaledb:
+    image: timescale/timescaledb-ha:pg16
+    container_name: funding-timescaledb
+    environment:
+      POSTGRES_DB: funding_arbitrage
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres123
+      POSTGRES_HOST_AUTH_METHOD: trust
+    ports:
+      - "5432:5432"
+    volumes:
+      - timescale_data:/home/postgres/pgdata/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - funding-network
+
+  collector:
+    build:
+      context: ./collector
+      dockerfile: Dockerfile
+    container_name: funding-collector
+    depends_on:
+      timescaledb:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql://postgres:postgres123@timescaledb:5432/funding_arbitrage
+      RUST_LOG: info
+    networks:
+      - funding-network
+    restart: unless-stopped
+    command: ["funding-collector", "run", "--interval", "60"]
+
+volumes:
+  timescale_data:
+
+networks:
+  funding-network:
+    driver: bridge

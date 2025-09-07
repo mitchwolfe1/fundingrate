@@ -1,0 +1,30 @@
+[package]
+name = "exchanges"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+common = { path = "../common" }
+
+tokio.workspace = true
+async-trait.workspace = true
+reqwest.workspace = true
+tokio-tungstenite.workspace = true
+futures-util.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+chrono.workspace = true
+rust_decimal.workspace = true
+rust_decimal_macros.workspace = true
+uuid.workspace = true
+tracing.workspace = true
+anyhow.workspace = true
+thiserror.workspace = true
+once_cell.workspace = true
+parking_lot.workspace = true
+
+# For Paradex StarkNet signatures
+# Temporarily commented out due to edition 2024 requirement
+# starknet = "0.12"
+# starknet-crypto = "0.7"
+hex = "0.4"

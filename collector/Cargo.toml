@@ -1,0 +1,93 @@
+[workspace]
+members = [
+    ".",
+    "common",
+    "exchanges",
+    "storage",
+]
+resolver = "2"
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+authors = ["Funding Rate Collector"]
+license = "MIT"
+
+[workspace.dependencies]
+# Async runtime
+tokio = { version = "1.40", features = ["full"] }
+async-trait = "0.1"
+
+# HTTP and WebSocket
+reqwest = { version = "0.12", features = ["json", "rustls-tls"] }
+tokio-tungstenite = { version = "0.24", features = ["rustls-tls-native-roots"] }
+futures-util = "0.3"
+
+# Serialization
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+
+# Database
+sqlx = { version = "0.8", features = ["runtime-tokio-rustls", "postgres", "chrono", "uuid", "migrate", "rust_decimal"] }
+deadpool-postgres = "0.14"
+tokio-postgres = "0.7"
+postgres-types = { version = "0.2", features = ["derive"] }
+
+# Data types
+chrono = { version = "0.4", features = ["serde"] }
+rust_decimal = { version = "1.36", features = ["serde", "db-postgres"] }
+rust_decimal_macros = "1.36"
+uuid = { version = "1.11", features = ["v4", "serde"] }
+
+# Logging and telemetry
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+
+# Error handling
+anyhow = "1.0"
+thiserror = "2.0"
+
+# Configuration
+config = "0.14"
+dotenvy = "0.15"
+
+# Utilities
+once_cell = "1.20"
+parking_lot = "0.12"
+
+[package]
+name = "funding-collector"
+version.workspace = true
+edition.workspace = true
+
+[dependencies]
+common = { path = "common" }
+exchanges = { path = "exchanges" }
+storage = { path = "storage" }
+
+tokio.workspace = true
+async-trait.workspace = true
+reqwest.workspace = true
+tokio-tungstenite.workspace = true
+futures-util.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+sqlx.workspace = true
+chrono.workspace = true
+rust_decimal.workspace = true
+rust_decimal_macros.workspace = true
+uuid.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+anyhow.workspace = true
+thiserror.workspace = true
+config.workspace = true
+dotenvy.workspace = true
+once_cell.workspace = true
+parking_lot.workspace = true
+
+# Scheduling
+tokio-cron-scheduler = "0.13"
+
+# CLI
+clap = { version = "4.5", features = ["derive", "env"] }

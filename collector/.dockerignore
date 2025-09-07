@@ -1,0 +1,10 @@
+target/
+*.pyc
+*.py
+test_*.py
+examples/
+.git/
+.gitignore
+*.md
+Dockerfile
+.dockerignore
